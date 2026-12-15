@@ -24,7 +24,7 @@
     "papaparse": "^5.5.4",
     "pinia": "^3.0.4",
     "quasar": "^2.23.1",
-    "vue": "3.5.40",
+    "vue": "3.5.47",
     "vue-router": "^5.2.0"
   },
   "devDependencies": {
@@ -35,7 +35,7 @@
     "@vue/eslint-config-prettier": "^10.2.0",
     "@vue/eslint-config-typescript": "^14.9.0",
     "autoprefixer": "^10.5.4",
-    "electron": "^43.0.0",
+    "electron": "^43.8.1",
     "electron-builder": "^26.15.3",
     "electron-updater": "^6.8.9",
     "eslint": "^10.7.0",
