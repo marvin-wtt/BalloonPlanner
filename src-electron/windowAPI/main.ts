@@ -7,7 +7,7 @@ export default () => {
   ipcMain.on('window:open-dev-tools', windowApiHandler.openDevTools);
 };
 
-const windowEventWrapper = (next: (window: BrowserWindow) => void) => {
+const windowEventWrapper = (next: (window: Electron.BrowserWindow) => void) => {
   return (event: IpcMainEvent) => {
     const webContents = event.sender;
     const win = BrowserWindow.fromWebContents(webContents);
@@ -21,11 +21,11 @@ const windowEventWrapper = (next: (window: BrowserWindow) => void) => {
 };
 
 const windowApiHandler = {
-  minimize: windowEventWrapper((win: BrowserWindow) => {
+  minimize: windowEventWrapper((win: Electron.BrowserWindow) => {
     win.minimize();
   }),
 
-  toggleMaximize: windowEventWrapper((win: BrowserWindow) => {
+  toggleMaximize: windowEventWrapper((win: Electron.BrowserWindow) => {
     if (win.isMaximized()) {
       win.unmaximize();
     } else {
@@ -33,11 +33,11 @@ const windowApiHandler = {
     }
   }),
 
-  close: windowEventWrapper((win: BrowserWindow) => {
+  close: windowEventWrapper((win: Electron.BrowserWindow) => {
     win.close();
   }),
 
-  openDevTools: windowEventWrapper((win: BrowserWindow) => {
+  openDevTools: windowEventWrapper((win: Electron.BrowserWindow) => {
     win.webContents.openDevTools();
   }),
 };
